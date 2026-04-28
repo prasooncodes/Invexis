@@ -1,0 +1,75 @@
+<div class="container-fluid min-vh-100 bg-dark text-light py-5">
+  <div class="container">
+    <!-- Dynamic Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+      <div>
+        <h3 class="text-info fw-bold mb-0">Inventory</h3>
+        <small class="text-secondary">Catalog overview</small>
+      </div>
+      <a routerLink="/productadd" class="btn btn-info text-dark fw-bold btn-sm px-3 py-1 shadow">
+        Add
+      </a>
+    </div>
+
+    <!-- Adaptive Grid Layout -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+      @for (item of products; track item.id) {
+        <div class="col">
+          <!-- Compact Card -->
+          <div class="card h-100 bg-secondary border-0 shadow-lg overflow-hidden text-light">
+            
+            <!-- Edge-to-Edge Image Header (Adjusted height for better fit) -->
+            @if (item.imageUrl) {
+              <img [src]="'http://localhost:5110/' + item.imageUrl" 
+                   [alt]="item.name" 
+                   class="card-img-top" 
+                   style="height: 160px; object-fit: contain; background-color: rgba(0,0,0,0.2);">
+            } @else {
+              <div class="bg-dark text-secondary d-flex align-items-center justify-content-center" style="height: 160px;">
+                <small class="fw-semibold">No Image</small>
+              </div>
+            }
+
+            <!-- Compressed Content Block -->
+            <div class="card-body d-flex flex-column p-3">
+              <!-- Inline Badge and Title -->
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6 class="card-title fw-bold text-white mb-0 text-truncate me-2">{{ item.name }}</h6>
+                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.75rem;">
+                  {{ item.price | currency }}
+                </span>
+              </div>
+
+              <!-- Compact Meta-Text -->
+              <p class="card-text mb-2">
+                <small class="text-secondary" style="font-size: 0.75rem;">
+                  ID: <span class="text-light">{{ item.userId }}</span>
+                </small>
+              </p>
+
+              <!-- Mini Action Footer -->
+              <div class="d-flex justify-content-between gap-2 mt-auto">
+                <a [routerLink]="['/productedit', item.id]" 
+                   class="btn btn-info text-dark fw-bold btn-sm w-100 py-1" style="font-size: 0.75rem;">
+                  Edit
+                </a>
+                <button (click)="deleteProduct(item.id)" 
+                        class="btn btn-danger btn-sm w-100 py-1" style="font-size: 0.75rem;">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- High-Contrast Empty Fallback -->
+    @if (products.length === 0) {
+      <div class="text-center py-5">
+        <h5 class="fw-bold text-white mb-1">Database Empty</h5>
+        <p class="text-secondary small">Start adding items above.</p>
+      </div>
+    }
+  </div>
+</div>

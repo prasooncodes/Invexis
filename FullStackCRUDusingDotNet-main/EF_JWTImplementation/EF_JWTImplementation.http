@@ -1,0 +1,6 @@
+@EF_JWTImplementation_HostAddress = http://localhost:5110
+
+GET {{EF_JWTImplementation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
